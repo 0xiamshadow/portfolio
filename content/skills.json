@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "category": "Penetration Testing",
+      "items": [
+        "Nmap",
+        "Metasploit",
+        "Burp Suite",
+        "Nikto",
+        "Gobuster",
+        "Dirb",
+        "SQLmap",
+        "OWASP ZAP",
+        "Nessus",
+        "OpenVAS"
+      ]
+    },
+    {
+      "category": "Red Team / Active Directory",
+      "items": [
+        "AD enumeration",
+        "Kerberoasting",
+        "AS-REP Roasting",
+        "Pass-the-Hash",
+        "BloodHound",
+        "Mimikatz",
+        "CrackMapExec",
+        "PowerView"
+      ]
+    },
+    {
+      "category": "Web Application Security",
+      "items": [
+        "SQLi (Union, Blind, Time-based)",
+        "XSS (Stored, Reflected, DOM)",
+        "CSRF",
+        "IDOR",
+        "SSRF",
+        "XXE",
+        "JWT attacks",
+        "File upload vulnerabilities"
+      ]
+    },
+    {
+      "category": "Network Security",
+      "items": [
+        "TCP/IP",
+        "Wireshark",
+        "tcpdump",
+        "VLANs",
+        "Subnetting",
+        "VPN",
+        "Firewall / IDS / IPS",
+        "ARP spoofing",
+        "Network sniffing"
+      ]
+    },
+    {
+      "category": "Methodologies",
+      "items": [
+        "OWASP Testing Guide v4",
+        "PTES",
+        "NIST SP 800-115",
+        "MITRE ATT&CK Framework",
+        "Cyber Kill Chain"
+      ]
+    },
+    {
+      "category": "Programming",
+      "items": [
+        "Python (basic)",
+        "Bash (basic)"
+      ]
+    },
+    {
+      "category": "Platforms / OS",
+      "items": [
+        "Kali Linux",
+        "Parrot OS",
+        "Ubuntu",
+        "CentOS"
+      ]
+    }
+  ]
+}

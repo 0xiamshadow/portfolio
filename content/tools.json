@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "name": "Burp Suite",
+      "use": "Manual web application testing, request tampering, and traffic inspection.",
+      "category": "Web"
+    },
+    {
+      "name": "Nmap",
+      "use": "Host discovery, port scanning, and service/version enumeration.",
+      "category": "Network"
+    },
+    {
+      "name": "Metasploit",
+      "use": "Exploitation and post-exploitation during authorized lab engagements.",
+      "category": "Exploitation"
+    },
+    {
+      "name": "BloodHound",
+      "use": "Mapping Active Directory attack paths and privilege relationships.",
+      "category": "Active Directory"
+    },
+    {
+      "name": "Mimikatz",
+      "use": "Credential extraction and analysis in AD lab environments.",
+      "category": "Active Directory"
+    },
+    {
+      "name": "CrackMapExec",
+      "use": "AD enumeration and lateral movement across lab networks.",
+      "category": "Active Directory"
+    },
+    {
+      "name": "Wireshark",
+      "use": "Packet capture and protocol-level traffic analysis.",
+      "category": "Network"
+    },
+    {
+      "name": "SQLmap",
+      "use": "Automated detection and exploitation of SQL injection.",
+      "category": "Web"
+    },
+    {
+      "name": "Gobuster",
+      "use": "Directory, file, and subdomain enumeration.",
+      "category": "Web"
+    },
+    {
+      "name": "Nessus / OpenVAS",
+      "use": "Vulnerability scanning and baseline assessment.",
+      "category": "Network"
+    }
+  ]
+}

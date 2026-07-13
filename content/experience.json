@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "platform": "TryHackMe",
+      "headline": "Top 1% global ranking",
+      "metric": "150+ rooms completed",
+      "description": "Solved advanced rooms spanning web exploitation, Active Directory, privilege escalation, and network security.",
+      "tags": [
+        "Web",
+        "Active Directory",
+        "Privilege Escalation",
+        "Network"
+      ],
+      "profileUrl": ""
+    },
+    {
+      "platform": "Hack The Box",
+      "headline": "Active rank",
+      "metric": "Multiple machines rooted",
+      "description": "Ran the full kill chain \u2014 enumeration, exploitation, privilege escalation, and lateral movement \u2014 across both Windows and Linux targets.",
+      "tags": [
+        "Windows",
+        "Linux",
+        "Lateral Movement"
+      ],
+      "profileUrl": ""
+    },
+    {
+      "platform": "PortSwigger Web Security Academy",
+      "headline": "All labs completed",
+      "metric": "100% lab completion",
+      "description": "Completed the full academy: SQLi, XSS, CSRF, SSRF, XXE, IDOR, authentication bypass, JWT attacks, prototype pollution, and WebSocket security.",
+      "tags": [
+        "Web App Security"
+      ],
+      "profileUrl": ""
+    },
+    {
+      "platform": "VulnHub",
+      "headline": "30+ labs completed",
+      "metric": "30+ boot2root VMs",
+      "description": "Worked through boot2root challenges and CTF-style scenarios, practicing real-world exploitation paths on intentionally vulnerable VMs.",
+      "tags": [
+        "CTF",
+        "Boot2Root"
+      ],
+      "profileUrl": ""
+    }
+  ]
+}

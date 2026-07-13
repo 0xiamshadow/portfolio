@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "name": "eJPT \u2014 eLearnSecurity Junior Penetration Tester",
+      "issuer": "INE / eLearnSecurity",
+      "period": "2024",
+      "description": "Practical, exam-based certification covering network and web application penetration testing fundamentals.",
+      "credentialUrl": ""
+    },
+    {
+      "name": "Cybersecurity Diploma (12 specializations)",
+      "issuer": "Craw Cyber Security",
+      "period": "2024 \u2013 2025",
+      "description": "One-year intensive diploma covering red teaming, network security, web application penetration testing, and Active Directory security.",
+      "credentialUrl": ""
+    }
+  ]
+}

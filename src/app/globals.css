@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base surfaces */
+  --ink: #0d1214;
+  --ink-soft: #10161a;
+  --surface: #151c1f;
+  --surface-hover: #1b2428;
+  --surface-border: #232d31;
+
+  /* Text */
+  --paper: #e9ebe7;
+  --paper-muted: #a3ada9;
+  --paper-faint: #7a827e;
+
+  /* Primary accent — muted teal-jade, not neon */
+  --signal: #3fbfae;
+  --signal-dim: #2c8577;
+  --signal-soft: rgba(63, 191, 174, 0.12);
+
+  /* Severity taxonomy — the site's signature structural device.
+     Mirrors real vulnerability-severity conventions (CVSS-style),
+     used to tag writeups by the vulnerability class they cover. */
+  --sev-info: #6b93b0;
+  --sev-low: #7fa65c;
+  --sev-medium: #d9a441;
+  --sev-high: #d9772e;
+  --sev-critical: #d2564c;
+}
+
+* {
+  border-color: var(--surface-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Prose used for markdown-rendered project/writeup bodies */
+.prose-console {
+  color: var(--paper-muted);
+  max-width: 68ch;
+}
+.prose-console h2 {
+  font-family: var(--font-display);
+  color: var(--paper);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.prose-console h2:first-child {
+  margin-top: 0;
+}
+.prose-console p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+.prose-console ul,
+.prose-console ol {
+  margin: 0 0 1rem 1.25rem;
+  line-height: 1.75;
+}
+.prose-console ul {
+  list-style: disc;
+}
+.prose-console ol {
+  list-style: decimal;
+}
+.prose-console a {
+  color: var(--signal);
+  text-underline-offset: 3px;
+}
+.prose-console strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+.prose-console blockquote {
+  border-left: 2px solid var(--signal-dim);
+  padding-left: 1rem;
+  color: var(--paper-faint);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.prose-console code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-hover);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}

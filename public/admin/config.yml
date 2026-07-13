@@ -1,0 +1,202 @@
+backend:
+  name: github
+  # ⚠️ REQUIRED SETUP STEP — replace with your real GitHub "owner/repo".
+  # See docs/CMS_GUIDE.md, Step 1.
+  repo: 0xiamshadow/portfolio
+  branch: main
+  base_url: https://YOUR-DEPLOYED-SITE.vercel.app
+  auth_endpoint: api/decap/auth
+
+# Editing goes straight to `branch` on save — no separate "publish" step.
+# This keeps the edit-to-live flow under two minutes. If you ever want a
+# draft/review step before changes go live, switch this to
+# `editorial_workflow` (Decap docs cover the small UI change that adds).
+publish_mode: simple
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  # ---------------------------------------------------------------------
+  # Single-file collections: one form each, mapped straight to one file.
+  # ---------------------------------------------------------------------
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - file: "content/site.json"
+        label: "General Settings"
+        name: "site"
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "Role", name: "role", widget: "string" }
+          - { label: "Location", name: "location", widget: "string" }
+          - { label: "Hero Tagline", name: "tagline", widget: "text" }
+          - { label: "Hero Eyebrow", name: "heroEyebrow", widget: "string" }
+          - { label: "Hero Description", name: "heroDescription", widget: "text" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "GitHub URL", name: "github", widget: "string" }
+          - { label: "LinkedIn URL", name: "linkedin", widget: "string" }
+          - label: "Resume (PDF)"
+            name: "resumeFile"
+            widget: "file"
+            media_library: { config: { multiple: false } }
+            media_folder: "/public"
+            public_folder: "/"
+          - label: "Stats Ledger (shown in hero + achievements)"
+            name: "ledger"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Value", name: "value", widget: "string" }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Page Title", name: "title", widget: "string" }
+              - { label: "Meta Description", name: "description", widget: "text" }
+
+  - name: "about"
+    label: "About Section"
+    files:
+      - file: "content/about.md"
+        label: "About Content"
+        name: "about"
+        fields:
+          - { label: "Section Title", name: "title", widget: "string", default: "About" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string", default: "Background" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "skills"
+    label: "Skills"
+    files:
+      - file: "content/skills.json"
+        label: "Skill Groups"
+        name: "skills"
+        fields:
+          - label: "Groups"
+            name: "groups"
+            widget: "list"
+            fields:
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Items", name: "items", widget: "list" }
+
+  - name: "certifications"
+    label: "Certifications"
+    files:
+      - file: "content/certifications.json"
+        label: "Certifications"
+        name: "certifications"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Issuer", name: "issuer", widget: "string" }
+              - { label: "Period", name: "period", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Credential URL", name: "credentialUrl", widget: "string", required: false }
+
+  - name: "education"
+    label: "Education"
+    files:
+      - file: "content/education.json"
+        label: "Education"
+        name: "education"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Degree", name: "degree", widget: "string" }
+              - { label: "Institution", name: "institution", widget: "string" }
+              - { label: "Period", name: "period", widget: "string" }
+              - { label: "Details", name: "details", widget: "text" }
+
+  - name: "experience"
+    label: "Practical Experience"
+    files:
+      - file: "content/experience.json"
+        label: "Experience Entries"
+        name: "experience"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Platform", name: "platform", widget: "string" }
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Metric", name: "metric", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Tags", name: "tags", widget: "list" }
+              - { label: "Profile URL", name: "profileUrl", widget: "string", required: false }
+
+  - name: "tools"
+    label: "Tools"
+    files:
+      - file: "content/tools.json"
+        label: "Tools"
+        name: "tools"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Use", name: "use", widget: "text" }
+              - { label: "Category", name: "category", widget: "string" }
+
+  # ---------------------------------------------------------------------
+  # Folder collections: add / remove / edit as many entries as you want.
+  # ---------------------------------------------------------------------
+  - name: "projects"
+    label: "Projects"
+    folder: "content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Tech Stack", name: "stack", widget: "list" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "GitHub URL", name: "github", widget: "string", required: false }
+      - { label: "Live Demo URL", name: "demo", widget: "string", required: false }
+      - { label: "Cover Screenshot", name: "cover", widget: "image", required: false }
+      - label: "Draft (hide from the live site until unchecked)"
+        name: "draft"
+        widget: "boolean"
+        default: true
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "writeups"
+    label: "Writeups"
+    folder: "content/writeups"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Vulnerability Class", name: "vulnClass", widget: "string", hint: "e.g. IDOR, SSRF, XSS" }
+      - label: "Severity"
+        name: "severity"
+        widget: "select"
+        options: ["info", "low", "medium", "high", "critical"]
+      - { label: "Source / Platform", name: "source", widget: "string", hint: "e.g. PortSwigger Web Security Academy" }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
+      - label: "Draft (hide from the live site until unchecked)"
+        name: "draft"
+        widget: "boolean"
+        default: true
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Role", name: "role", widget: "string" }
