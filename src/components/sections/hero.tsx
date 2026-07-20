@@ -15,8 +15,15 @@ export function Hero({ site }: { site: SiteConfig }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
+          <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-display text-xl font-semibold tracking-tight text-paper sm:text-2xl">
+              {site.name}
+            </span>
+            <span className="font-mono text-sm text-paper-faint">@{site.handle}</span>
+          </div>
+
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-surface-border bg-surface px-3 py-1">
-            <Circle className="h-2 w-2 fill-signal text-signal" aria-hidden />
+            <Circle className="h-2 w-2 fill-signal text-signal" />
             <span className="font-mono text-2xs uppercase tracking-wide text-paper-muted">
               Open to opportunities · {site.location}
             </span>
@@ -36,7 +43,7 @@ export function Hero({ site }: { site: SiteConfig }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <LinkButton href="/projects" variant="primary">
-              View projects <ArrowRight className="h-4 w-4" aria-hidden />
+              View projects <ArrowRight className="h-4 w-4" />
             </LinkButton>
             <LinkButton href={site.resumeFile} variant="outline">
               Download resume
@@ -51,7 +58,7 @@ export function Hero({ site }: { site: SiteConfig }) {
           className="relative mt-14 overflow-hidden rounded-md border border-surface-border bg-surface"
         >
           <div className="pointer-events-none absolute inset-0 -translate-x-full animate-sweep bg-gradient-to-r from-transparent via-signal/10 to-transparent" />
-          <dl className="grid grid-cols-2 divide-x divide-y divide-surface-border sm:grid-cols-4 sm:divide-y-0">
+          <dl className="grid grid-cols-1 divide-y divide-surface-border sm:grid-cols-5 sm:divide-y-0 sm:divide-x">
             {site.ledger.map((entry) => (
               <div key={entry.label} className="px-5 py-4">
                 <dt className="font-mono text-2xs uppercase tracking-wide text-paper-faint">{entry.label}</dt>

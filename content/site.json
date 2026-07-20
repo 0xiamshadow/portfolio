@@ -1,15 +1,17 @@
 {
   "name": "Ahmad Hussain",
+  "handle": "0xiamshadow",
   "role": "Penetration Tester & Red Team Practitioner",
   "location": "Delhi, India",
   "tagline": "I break things methodically, then write down exactly how — so someone else doesn't have to find out the hard way.",
-  "heroEyebrow": "Offensive Security / Web, Network & Active Directory",
+  "heroEyebrow": "eJPT Certified · Offensive Security — Web, Network & Active Directory",
   "heroDescription": "Hands-on penetration tester focused on web application security, network vulnerability assessment, and Active Directory attack paths. I run every engagement the way I'd want a report handed to me: scoped, reproducible, and honest about impact.",
   "email": "iam.ahmad.in@gmail.com",
   "github": "https://github.com/0xiamshadow",
   "linkedin": "https://linkedin.com/in/ahmad-hussain-eh",
   "resumeFile": "/resume.pdf",
   "ledger": [
+    { "label": "Certification", "value": "eJPT" },
     { "label": "TryHackMe rank", "value": "Top 1% global" },
     { "label": "Rooms completed", "value": "150+" },
     { "label": "PortSwigger Academy", "value": "All labs complete" },

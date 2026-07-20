@@ -5,12 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Content Manager — Ahmad Hussain Portfolio</title>
+    <!--
+      Decap's default behavior is to fetch "config.yml" relative to the
+      CURRENT BROWSER URL. If someone ever lands on "/admin" (no trailing
+      slash) or "/admin#/" instead of "/admin/#/", that relative fetch
+      resolves to "/config.yml" at the site root instead of
+      "/admin/config.yml" — a 404, and a well-known Decap gotcha
+      (see decaporg/decap-cms#6862). Pinning an absolute path here makes
+      the lookup work no matter how the URL is shaped.
+    -->
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
     <style>
       body { background: #0d1214; }
     </style>
   </head>
   <body>
-    <!-- Config is loaded from config.yml in this same folder -->
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script src="/admin/preview.js"></script>
   </body>
 </html>

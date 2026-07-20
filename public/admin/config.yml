@@ -1,10 +1,11 @@
 backend:
   name: github
-  # ⚠️ REQUIRED SETUP STEP — replace with your real GitHub "owner/repo".
-  # See docs/CMS_GUIDE.md, Step 1.
+  # ⚠️ VERIFY THIS — set to your real GitHub "owner/repo" exactly as it
+  # appears in your repo's URL. If this is wrong, login will succeed but
+  # saving entries will fail. See docs/CMS_GUIDE.md, Step 1.
   repo: 0xiamshadow/portfolio
   branch: main
-  base_url: https://YOUR-DEPLOYED-SITE.vercel.app
+  base_url: https://ahmad-hussain-eh.vercel.app
   auth_endpoint: api/decap/auth
 
 # Editing goes straight to `branch` on save — no separate "publish" step.
@@ -28,6 +29,7 @@ collections:
         name: "site"
         fields:
           - { label: "Name", name: "name", widget: "string" }
+          - { label: "Handle (shown in the top-left logo)", name: "handle", widget: "string", hint: "e.g. 0xiamshadow — your GitHub/brand handle" }
           - { label: "Role", name: "role", widget: "string" }
           - { label: "Location", name: "location", widget: "string" }
           - { label: "Hero Tagline", name: "tagline", widget: "text" }

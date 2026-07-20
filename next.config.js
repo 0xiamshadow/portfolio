@@ -15,7 +15,10 @@ const nextConfig = {
   async rewrites() {
     // Next.js does not auto-serve a directory's index.html from /public the
     // way a static host does, so /admin and /admin/ need an explicit
-    // rewrite to the Decap CMS entry point.
+    // rewrite to the Decap CMS entry point. (A redirect from /admin to
+    // /admin/ was tried instead, but it fights with Next's own trailing-
+    // slash normalization and causes an infinite redirect loop — rewriting
+    // both forms directly avoids that entirely.)
     return [
       { source: '/admin', destination: '/admin/index.html' },
       { source: '/admin/', destination: '/admin/index.html' },
